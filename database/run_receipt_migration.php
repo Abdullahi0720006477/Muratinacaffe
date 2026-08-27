@@ -1,0 +1,2 @@
+<?php
+// Receipt migration completed.

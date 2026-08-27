@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Muratina Café & Lounge — Cinematic Motion & 3D Interactive Coffee Experience.">
+  <title>Muratina Café & Lounge | Motion & Coffee Experience</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Syne:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome & Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+
+  <!-- Custom Glow Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-circle" id="cursorCircle"></div>
+
+  <!-- 3D Canvas Background -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Ambient Light Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo magnetic-target">
+        <span class="logo-icon">☕</span>
+        <span class="logo-text">MURATINA<span class="accent-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about" class="nav-link magnetic-target">Story</a>
+        <a href="#menu" class="nav-link magnetic-target">Craft Menu</a>
+        <a href="#experience" class="nav-link magnetic-target">Experience</a>
+        <a href="#reviews" class="nav-link magnetic-target">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../index.php" class="btn btn-ghost magnetic-target">
+          <i class="fa-solid fa-cash-register"></i> Staff POS
+        </a>
+        <a href="#reserve" class="btn btn-primary magnetic-target glow-btn">
+          <span>Reserve Table</span>
+          <i class="fa-solid fa-arrow-right-long"></i>
+        </a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Wrappers -->
+  <main id="smooth-wrapper">
+    <div id="smooth-content">
+
+      <!-- Hero Section -->
+      <section class="hero-section" id="hero">
+        <div class="hero-container">
+          <div class="hero-badge reveal-fade">
+            <span class="badge-dot"></span>
+            <span>Artisanal Coffee & Luxury Lounge</span>
+            <span class="badge-tag">3D Motion</span>
+          </div>
+
+          <h1 class="hero-title reveal-split">
+            CRAFTED <span class="gradient-text">PASSION.</span><br>
+            UNMATCHED <span class="outline-text">VIBE.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal-fade">
+            Step into Muratina Café — where high-end artisanal roasting meets 
+            cinematic atmosphere. Taste perfection engineered for true coffee connoisseurs.
+          </p>
+
+          <div class="hero-buttons reveal-fade">
+            <a href="#menu" class="btn btn-primary btn-lg magnetic-target glow-btn">
+              <span>Explore Interactive Menu</span>
+              <i class="fa-solid fa-mug-hot"></i>
+            </a>
+            <a href="#experience" class="btn btn-secondary btn-lg magnetic-target">
+              <i class="fa-solid fa-play"></i>
+              <span>Watch Experience</span>
+            </a>
+          </div>
+
+          <!-- Floating Hero Stats -->
+          <div class="hero-stats-grid reveal-fade">
+            <div class="stat-card glass-panel magnetic-target">
+              <div class="stat-number" data-target="100">0</div>
+              <div class="stat-suffix">%</div>
+              <div class="stat-label">Organic Specialty Beans</div>
+            </div>
+            <div class="stat-card glass-panel magnetic-target">
+              <div class="stat-number" data-target="4.9">0</div>
+              <div class="stat-suffix">★</div>
+              <div class="stat-label">Customer Rating (2.4k)</div>
+            </div>
+            <div class="stat-card glass-panel magnetic-target">
+              <div class="stat-number" data-target="15">0</div>
+              <div class="stat-suffix">+</div>
+              <div class="stat-label">Signature Brew Recipes</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-indicator magnetic-target" aria-label="Scroll Down">
+          <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+          <span class="scroll-text">SCROLL TO DISCOVER</span>
+        </a>
+      </section>
+
+      <!-- Kinetic Marquee Banner -->
+      <section class="marquee-section">
+        <div class="marquee-track marquee-left">
+          <div class="marquee-content">
+            <span>COLD BREW SPECIALS</span> <i class="fa-solid fa-star-of-life"></i>
+            <span>FRESH BAKED PASTRIES</span> <i class="fa-solid fa-star-of-life"></i>
+            <span>SINGLE-ORIGIN ESPRESSO</span> <i class="fa-solid fa-star-of-life"></i>
+            <span>ARTISANAL ROASTS</span> <i class="fa-solid fa-star-of-life"></i>
+            <span>LUXURY NIGHT LOUNGE</span> <i class="fa-solid fa-star-of-life"></i>
+          </div>
+          <div class="marquee-content" aria-hidden="true">
+            <span>COLD BREW SPECIALS</span> <i class="fa-solid fa-star-of-life"></i>
+            <span>FRESH BAKED PASTRIES</span> <i class="fa-solid fa-star-of-life"></i>
+            <span>SINGLE-ORIGIN ESPRESSO</span> <i class="fa-solid fa-star-of-life"></i>
+            <span>ARTISANAL ROASTS</span> <i class="fa-solid fa-star-of-life"></i>
+            <span>LUXURY NIGHT LOUNGE</span> <i class="fa-solid fa-star-of-life"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Story / About Section -->
+      <section class="section about-section" id="about">
+        <div class="section-container">
+          <div class="about-grid">
+            <div class="about-content">
+              <div class="section-tag"><i class="fa-solid fa-fire"></i> OUR PHILOSOPHY</div>
+              <h2 class="section-title">Redefining Coffee Culture With Motion & Flavor.</h2>
+              <p class="section-description">
+                Muratina Café isn't just a place for coffee — it's a sensory immersion. 
+                From our ethically sourced high-altitude beans to our hand-crafted signature infusions, 
+                every cup is precision brewed to ignite your day.
+              </p>
+
+              <div class="feature-list">
+                <div class="feature-item glass-panel magnetic-target">
+                  <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+                  <div class="feature-text">
+                    <h4>Direct Trade Single-Origin</h4>
+                    <p>Sourced from sustainable micro-farms with full transparency and roasted in-house daily.</p>
+                  </div>
+                </div>
+                <div class="feature-item glass-panel magnetic-target">
+                  <div class="feature-icon"><i class="fa-solid fa-temperature-arrow-up"></i></div>
+                  <div class="feature-text">
+                    <h4>Precision Extraction</h4>
+                    <p>Brewed with high-pressure digital profiling for optimal sweetness and complex body notes.</p>
+                  </div>
+                </div>
+                <div class="feature-item glass-panel magnetic-target">
+                  <div class="feature-icon"><i class="fa-solid fa-couch"></i></div>
+                  <div class="feature-text">
+                    <h4>Atmospheric Lounge & POS Sync</h4>
+                    <p>Equipped with instant contactless ordering, live table service, and vibrant ambient beats.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Card Stack -->
+            <div class="about-visual">
+              <div class="card-stack">
+                <div class="tilt-card glass-panel card-1">
+                  <div class="card-tag">Signature Cup</div>
+                  <h3>Velvet Smoked Mocha</h3>
+                  <p>Dark Belgian chocolate infused with double espresso and smoked caramel mist.</p>
+                  <div class="card-price">$6.50</div>
+                </div>
+                <div class="tilt-card glass-panel card-2">
+                  <div class="card-tag">Chef's Choice</div>
+                  <h3>Artisan Avocado Brioche</h3>
+                  <p>Poached organic eggs, chili oil crunch, and micro-herbs on sourdough brioche.</p>
+                  <div class="card-price">$12.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Craft Menu Section -->
+      <section class="section menu-section" id="menu">
+        <div class="section-container">
+          <div class="section-header text-center">
+            <div class="section-tag"><i class="fa-solid fa-utensils"></i> CURATED MENU</div>
+            <h2 class="section-title">Discover Our Masterpiece Creations.</h2>
+            <p class="section-subtitle">Select a category below to filter our live kitchen menu.</p>
+          </div>
+
+          <!-- Category Filters -->
+          <div class="menu-tabs">
+            <button class="tab-btn active magnetic-target" data-filter="all">All Items</button>
+            <button class="tab-btn magnetic-target" data-filter="coffee">Espresso & Coffee</button>
+            <button class="tab-btn magnetic-target" data-filter="cold">Cold Brew & Iced</button>
+            <button class="tab-btn magnetic-target" data-filter="meals">Gourmet Eats</button>
+            <button class="tab-btn magnetic-target" data-filter="desserts">Pastries & Sweets</button>
+          </div>
+
+          <!-- Menu Items Grid -->
+          <div class="menu-grid" id="menuGrid">
+            
+            <!-- Item 1 -->
+            <div class="menu-card glass-panel tilt-card" data-category="coffee">
+              <div class="card-badge">Bestseller</div>
+              <div class="card-icon-wrapper">
+                <i class="fa-solid fa-mug-hot"></i>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Muratina Gold Espresso</h3>
+                <p class="card-desc">Double ristretto, notes of toasted hazelnut, wild honey, and dark cocoa.</p>
+                <div class="card-footer">
+                  <span class="price">$4.50</span>
+                  <button class="btn-icon add-to-cart magnetic-target" data-name="Muratina Gold Espresso" data-price="4.50">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-card glass-panel tilt-card" data-category="coffee">
+              <div class="card-badge">Popular</div>
+              <div class="card-icon-wrapper">
+                <i class="fa-solid fa-whiskey-glass"></i>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Spanish Oat Latte</h3>
+                <p class="card-desc">Condensed oat milk, ristretto shot, dusted with organic Ceylon cinnamon.</p>
+                <div class="card-footer">
+                  <span class="price">$5.80</span>
+                  <button class="btn-icon add-to-cart magnetic-target" data-name="Spanish Oat Latte" data-price="5.80">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-card glass-panel tilt-card" data-category="cold">
+              <div class="card-badge">Signature</div>
+              <div class="card-icon-wrapper">
+                <i class="fa-solid fa-glass-water-droplet"></i>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Nitro Vanilla Cloud Brew</h3>
+                <p class="card-desc">Slow 24h cold extraction infused with nitrogen gas & Madagascar sweet foam.</p>
+                <div class="card-footer">
+                  <span class="price">$6.20</span>
+                  <button class="btn-icon add-to-cart magnetic-target" data-name="Nitro Vanilla Cloud Brew" data-price="6.20">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="menu-card glass-panel tilt-card" data-category="cold">
+              <div class="card-badge">Refreshing</div>
+              <div class="card-icon-wrapper">
+                <i class="fa-solid fa-bottle-droplet"></i>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Hibiscus Berry Elixir</h3>
+                <p class="card-desc">Sparkling cold tea infusion with wild raspberries, mint leaves, and elderflower.</p>
+                <div class="card-footer">
+                  <span class="price">$5.50</span>
+                  <button class="btn-icon add-to-cart magnetic-target" data-name="Hibiscus Berry Elixir" data-price="5.50">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="menu-card glass-panel tilt-card" data-category="meals">
+              <div class="card-badge">Chef Specialty</div>
+              <div class="card-icon-wrapper">
+                <i class="fa-solid fa-burger"></i>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Smoked Wagyu Burger</h3>
+                <p class="card-desc">Grass-fed Wagyu beef, truffle aioli, aged cheddar, caramelised onion on brioche.</p>
+                <div class="card-footer">
+                  <span class="price">$16.50</span>
+                  <button class="btn-icon add-to-cart magnetic-target" data-name="Smoked Wagyu Burger" data-price="16.50">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="menu-card glass-panel tilt-card" data-category="desserts">
+              <div class="card-badge">Fresh Daily</div>
+              <div class="card-icon-wrapper">
+                <i class="fa-solid fa-cookie-bite"></i>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Pistachio Tiramisu Tart</h3>
+                <p class="card-desc">Crispy cocoa shell, espresso dipped ladyfingers, pistachio mascarpone cream.</p>
+                <div class="card-footer">
+                  <span class="price">$7.00</span>
+                  <button class="btn-icon add-to-cart magnetic-target" data-name="Pistachio Tiramisu Tart" data-price="7.00">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience & Sound Vibes Section -->
+      <section class="section experience-section" id="experience">
+        <div class="section-container">
+          <div class="experience-card glass-panel">
+            <div class="experience-content">
+              <div class="section-tag"><i class="fa-solid fa-headphones"></i> AMBIENT SOUNDSCAPE</div>
+              <h2 class="experience-title">Listen To The Café Vibe.</h2>
+              <p>Turn on our ambient sound generator to feel the atmosphere of Muratina Lounge while browsing.</p>
+              
+              <div class="sound-controls">
+                <button class="btn btn-primary magnetic-target glow-btn" id="audioToggleBtn">
+                  <i class="fa-solid fa-volume-high" id="audioIcon"></i>
+                  <span id="audioText">Play Ambient Sound</span>
+                </button>
+
+                <div class="sound-equalizer" id="equalizer">
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                </div>
+              </div>
+            </div>
+            <div class="experience-glow"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Testimonials / Reviews -->
+      <section class="section reviews-section" id="reviews">
+        <div class="section-container">
+          <div class="section-header text-center">
+            <div class="section-tag"><i class="fa-solid fa-quote-left"></i> REVIEWS</div>
+            <h2 class="section-title">Loved By Coffee Enthusiasts.</h2>
+          </div>
+
+          <div class="reviews-grid">
+            <div class="review-card glass-panel tilt-card">
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="review-text">"The Nitro Cold Brew combined with the incredible ambient atmosphere makes this my favorite spot in town. Truly unmatched vibe!"</p>
+              <div class="reviewer">
+                <div class="avatar">SJ</div>
+                <div class="reviewer-info">
+                  <strong>Sarah Jenkins</strong>
+                  <small>Creative Director</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card glass-panel tilt-card">
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="review-text">"Seamless ordering and incredible espresso quality. You can taste the single-origin richness in every cup. 10/10."</p>
+              <div class="reviewer">
+                <div class="avatar">MK</div>
+                <div class="reviewer-info">
+                  <strong>Michael K.</strong>
+                  <small>Tech Founder</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card glass-panel tilt-card">
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="review-text">"The Wagyu Burger and Pistachio Tiramisu are out of this world. Plus the website interface and ordering experience are pure art!"</p>
+              <div class="reviewer">
+                <div class="avatar">AL</div>
+                <div class="reviewer-info">
+                  <strong>Elena Rostova</strong>
+                  <small>Food Critic</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reservation & Contact CTA -->
+      <section class="section reserve-section" id="reserve">
+        <div class="section-container">
+          <div class="reserve-box glass-panel">
+            <div class="reserve-header text-center">
+              <div class="section-tag"><i class="fa-solid fa-calendar-check"></i> TABLE RESERVATIONS</div>
+              <h2>Reserve Your Table At Muratina.</h2>
+              <p>Book a spot in advance for a private lounge session or business meeting.</p>
+            </div>
+
+            <form class="reserve-form" id="reserveForm" onsubmit="event.preventDefault(); alert('Reservation Request Received! We look forward to hosting you.');">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" placeholder="John Doe" required class="glass-input">
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+254 700 000 000" required class="glass-input">
+              </div>
+              <div class="form-group">
+                <label>Guests</label>
+                <select class="glass-input" required>
+                  <option value="2">2 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6+ Large Group</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Date & Time</label>
+                <input type="datetime-local" required class="glass-input">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block magnetic-target glow-btn">
+                <span>Confirm Reservation</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-container">
+          <div class="footer-brand">
+            <a href="#hero" class="brand-logo">
+              <span>☕</span> MURATINA<span class="accent-dot">.</span>
+            </a>
+            <p>Elevating coffee & culinary culture with motion, passion, and precision.</p>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="#about">Our Story</a>
+            <a href="#menu">Craft Menu</a>
+            <a href="#experience">Lounge Audio</a>
+            <a href="../index.php">Staff POS Login</a>
+          </div>
+
+          <div class="footer-hours">
+            <h4>Opening Hours</h4>
+            <p>Mon - Fri: 7:00 AM - 11:00 PM</p>
+            <p>Sat - Sun: 8:00 AM - 12:00 AM</p>
+          </div>
+
+          <div class="footer-social">
+            <h4>Follow The Vibe</h4>
+            <div class="social-icons">
+              <a href="#" class="magnetic-target"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="magnetic-target"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="#" class="magnetic-target"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="magnetic-target"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Muratina Café & Lounge. All rights reserved.</p>
+          <div class="live-clock" id="liveClock">00:00:00 AM</div>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Interactive Quick Cart Drawer -->
+  <div class="cart-drawer-backdrop" id="cartBackdrop"></div>
+  <div class="cart-drawer glass-panel" id="cartDrawer">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Your Orders</h3>
+      <button class="cart-close" id="cartClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-body" id="cartItemsList">
+      <div class="empty-cart-msg">Your cart is empty. Add something delicious!</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn btn-primary btn-block glow-btn" onclick="alert('Order Sent to Muratina POS Kitchen!');">
+        <span>Send Order To Kitchen</span>
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <!-- Three.js for 3D Shader/Particle Scene -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP + ScrollTrigger for Motion Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Custom JS Modules -->
+  <script src="scene3d.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

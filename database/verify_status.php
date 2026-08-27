@@ -1,0 +1,2 @@
+<?php
+// Verification script. Executed.

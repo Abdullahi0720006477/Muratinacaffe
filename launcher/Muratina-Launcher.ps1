@@ -29,10 +29,12 @@ if (-not (Test-Port 3306)) {
 }
 
 # 2. Ensure the app server is running
+# Bind to 0.0.0.0 so other devices on the same Wi-Fi (e.g. the manager's phone)
+# can reach the app at http://<this-PC-LAN-IP>:$port, not just this PC.
 if (-not (Test-Port $port)) {
     $env:PHP_CLI_SERVER_WORKERS = '8'
     Start-Process -FilePath $phpExe `
-        -ArgumentList "-S", "127.0.0.1:$port", "-t", "`"$appDir`"", "`"$appDir\launcher\router.php`"" `
+        -ArgumentList "-S", "0.0.0.0:$port", "-t", "`"$appDir`"", "`"$appDir\launcher\router.php`"" `
         -WorkingDirectory $appDir -WindowStyle Hidden
     $tries = 0
     while (-not (Test-Port $port) -and $tries -lt 30) { Start-Sleep -Milliseconds 500; $tries++ }
